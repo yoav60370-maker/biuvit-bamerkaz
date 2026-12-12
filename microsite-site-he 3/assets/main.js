@@ -15,7 +15,9 @@
   }
 
   function trackEvent(name,parameters){
-    window.gtag('event',name,parameters||{});
+    var payload=parameters||{};
+    window.dataLayer.push(Object.assign({event:name},payload));
+    if(/^G-[A-Z0-9]+$/.test(ga4Id))window.gtag('event',name,payload);
   }
 
   document.addEventListener('DOMContentLoaded',function(){
